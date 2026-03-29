@@ -21,7 +21,7 @@ public sealed class ZadaniaLinq
                 select  $"{s.NumerIndeksu}: {s.Imie}, {s.Nazwisko} ({s.Miasto})";
         return querry;
         
-        // throw Niezaimplementowano(nameof(Zadanie01_StudenciZWarszawy));
+        throw Niezaimplementowano(nameof(Zadanie01_StudenciZWarszawy));
     }
 
     /// <summary>
@@ -35,6 +35,10 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie02_AdresyEmailStudentow()
     {
+        var querry2 = from s in DaneUczelni.Studenci
+            select $"{s.NumerIndeksu}: {s.Email}";
+        return querry2;
+        
         throw Niezaimplementowano(nameof(Zadanie02_AdresyEmailStudentow));
     }
 
