@@ -16,7 +16,12 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie01_StudenciZWarszawy()
     {
-        throw Niezaimplementowano(nameof(Zadanie01_StudenciZWarszawy));
+        var querry = from s in DaneUczelni.Studenci
+            where s.Miasto.Equals("Warsaw")
+                select  $"{s.NumerIndeksu}: {s.Imie}, {s.Nazwisko} ({s.Miasto})";
+        return querry;
+        
+        // throw Niezaimplementowano(nameof(Zadanie01_StudenciZWarszawy));
     }
 
     /// <summary>
