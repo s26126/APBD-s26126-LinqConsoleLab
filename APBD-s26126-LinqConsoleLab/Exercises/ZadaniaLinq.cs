@@ -219,6 +219,15 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie11_PolaczStudentowIZapisy()
     {
+        var polaczenieStudentow = DaneUczelni.Studenci
+            .Join(
+                DaneUczelni.Zapisy,
+                s => s.Id,
+                z => z.StudentId,
+                (s,z) => $"imie: {s.Imie}, nazwisko: {s.Nazwisko}, data zapisu: {z.DataZapisu}"
+            );
+        return polaczenieStudentow;
+        
         throw Niezaimplementowano(nameof(Zadanie11_PolaczStudentowIZapisy));
     }
 
@@ -235,6 +244,13 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie12_ParyStudentPrzedmiot()
     {
+
+        var paryStudentPrzedmiot = from z in DaneUczelni.Zapisy
+            join s in DaneUczelni.Studenci on z.StudentId equals s.Id
+            join p in DaneUczelni.Przedmioty on z.PrzedmiotId equals p.Id
+            select $"imie: {s.Imie}, nazwisko: {s.Nazwisko}, nazwa przedmiotu: {p.Nazwa}"; 
+        return paryStudentPrzedmiot;
+        
         throw Niezaimplementowano(nameof(Zadanie12_ParyStudentPrzedmiot));
     }
 
@@ -250,6 +266,13 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie13_GrupowanieZapisowWedlugPrzedmiotu()
     {
+        var licznaZapisow = from z in DaneUczelni.Zapisy
+            join p in DaneUczelni.Przedmioty on z.PrzedmiotId equals p.Id
+            group z by p.Nazwa
+            into grupa
+            select $"przedmiot: {grupa.Key}, liczba zapisóœ: {grupa.Count()}";
+        return licznaZapisow;
+        
         throw Niezaimplementowano(nameof(Zadanie13_GrupowanieZapisowWedlugPrzedmiotu));
     }
 
