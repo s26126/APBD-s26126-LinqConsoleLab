@@ -150,6 +150,12 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie08_UnikalneMiastaStudentow()
     {
+        var unikalneMiasta = DaneUczelni.Studenci
+            .Select(s => s.Miasto)
+            .Distinct()
+            .OrderBy(m =>m);
+        return unikalneMiasta;
+        
         throw Niezaimplementowano(nameof(Zadanie08_UnikalneMiastaStudentow));
     }
 
@@ -165,6 +171,14 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie09_TrzyNajnowszeZapisy()
     {
+
+        var trzyNajnowszeZapisy = DaneUczelni.Zapisy
+            .OrderByDescending(zapis => zapis.DataZapisu)
+            .Take(3)
+            .Select(z => $"Data zapisu: {z.DataZapisu}, id studenta: {z.StudentId}, id przedmiotu: {z.PrzedmiotId}");
+        return trzyNajnowszeZapisy;
+            
+        
         throw Niezaimplementowano(nameof(Zadanie09_TrzyNajnowszeZapisy));
     }
 
@@ -181,6 +195,15 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie10_DrugaStronaPrzedmiotow()
     {
+        var drugaStona = DaneUczelni.Przedmioty
+            .OrderBy(z => z.Nazwa)
+            .Skip(2)
+            .Take(2)
+            .Select(z => $"Nazwa: {z.Nazwa}, kategoria: {z.Kategoria}");
+        return drugaStona;
+        
+        
+        
         throw Niezaimplementowano(nameof(Zadanie10_DrugaStronaPrzedmiotow));
     }
 
