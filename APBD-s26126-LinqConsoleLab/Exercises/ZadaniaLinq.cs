@@ -97,6 +97,10 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie05_CzyIstniejeNieaktywneZapisanie()
     {
+        bool czyIstnieje = DaneUczelni.Zapisy.Any(z => z.CzyAktywny == false);
+        return [$"czy insieje nieaktywne zapis: {czyIstnieje}"];
+
+
         throw Niezaimplementowano(nameof(Zadanie05_CzyIstniejeNieaktywneZapisanie));
     }
 
@@ -112,6 +116,9 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie06_CzyWszyscyProwadzacyMajaKatedre()
     {
+        bool CzyWszyscyProwadzacyMajaKatedre = DaneUczelni.Prowadzacy.All(z => z.Katedra != null);
+        return [$"CzyWszyscyProwadzacyMajaKatedre: {CzyWszyscyProwadzacyMajaKatedre}"];
+        
         throw Niezaimplementowano(nameof(Zadanie06_CzyWszyscyProwadzacyMajaKatedre));
     }
 
@@ -126,6 +133,9 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie07_LiczbaAktywnychZapisow()
     {
+        var liczba = DaneUczelni.Zapisy.Count(z => z.CzyAktywny == true);
+        return [$"Liczba aktywnych zapisów: {liczba}"];
+        
         throw Niezaimplementowano(nameof(Zadanie07_LiczbaAktywnychZapisow));
     }
 
