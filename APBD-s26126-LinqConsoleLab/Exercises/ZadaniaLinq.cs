@@ -1,4 +1,6 @@
+using System.Runtime.InteropServices.JavaScript;
 using LinqConsoleLab.PL.Data;
+using LinqConsoleLab.PL.Models;
 
 namespace LinqConsoleLab.PL.Exercises;
 
@@ -270,7 +272,7 @@ public sealed class ZadaniaLinq
             join p in DaneUczelni.Przedmioty on z.PrzedmiotId equals p.Id
             group z by p.Nazwa
             into grupa
-            select $"przedmiot: {grupa.Key}, liczba zapisóœ: {grupa.Count()}";
+            select $"przedmiot: {grupa.Key}, liczba zapisów: {grupa.Count()}";
         return licznaZapisow;
         
         throw Niezaimplementowano(nameof(Zadanie13_GrupowanieZapisowWedlugPrzedmiotu));
@@ -366,6 +368,15 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Wyzwanie01_StudenciZWiecejNizJednymAktywnymPrzedmiotem()
     {
+        var wyzwanie01 = from s in DaneUczelni.Studenci
+            join z in DaneUczelni.Zapisy on s.Id equals z.StudentId
+            where z.CzyAktywny is true
+            group z by new { s.Imie, s.Nazwisko }
+            into grupa
+            where grupa.Count()>1
+            select $"imie: {grupa.Key.Imie}, nazwisko: {grupa.Key.Nazwisko}, liczba aktywnych przedmiotów: {grupa.Count()}";
+        return wyzwanie01;
+        
         throw Niezaimplementowano(nameof(Wyzwanie01_StudenciZWiecejNizJednymAktywnymPrzedmiotem));
     }
 
@@ -383,6 +394,17 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Wyzwanie02_PrzedmiotyStartujaceWKwietniuBezOcenKoncowych()
     {
+        var wyzwanie02 = from p in DaneUczelni.Przedmioty
+            join z in DaneUczelni.Zapisy on p.Id equals z.PrzedmiotId
+            where p.DataStartu.Month == 4 && p.DataStartu.Year == 2026
+            group z by p.Nazwa
+            into grupa
+            where grupa.All(z => z.OcenaKoncowa == null)
+            select $"przedmiot: {grupa.Key}";
+
+        return wyzwanie02;
+        
+        
         throw Niezaimplementowano(nameof(Wyzwanie02_PrzedmiotyStartujaceWKwietniuBezOcenKoncowych));
     }
 
@@ -401,6 +423,19 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Wyzwanie03_ProwadzacyISredniaOcenNaIchPrzedmiotach()
     {
+        var wyzwanie03 = from pr in DaneUczelni.Prowadzacy
+            join p in DaneUczelni.Przedmioty on pr.Id equals p.ProwadzacyId
+            into przedmioty
+            from p in przedmioty.DefaultIfEmpty()
+                join z in DaneUczelni.Zapisy on p.Id equals z.PrzedmiotId
+                into zapisy
+                from z in zapisy.DefaultIfEmpty()
+                    where z.OcenaKoncowa is not null
+                    group z by new { pr.Imie, pr.Nazwisko }
+                    into grupa
+            select $"imie: {grupa.Key.Imie}, nazwisko: {grupa.Key.Nazwisko}, avg: {grupa.Average(z => z.OcenaKoncowa)}";
+        return wyzwanie03;
+        
         throw Niezaimplementowano(nameof(Wyzwanie03_ProwadzacyISredniaOcenNaIchPrzedmiotach));
     }
 
@@ -419,6 +454,20 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Wyzwanie04_MiastaILiczbaAktywnychZapisow()
     {
+        var wyzwanie04 = from s in DaneUczelni.Studenci
+            join z in DaneUczelni.Zapisy on s.Id equals z.StudentId
+            where z.CzyAktywny == true
+            group z by s.Miasto
+            into grupa
+            select new { Miasto = grupa.Key, Liczba = grupa.Count() }
+            into wynik
+            orderby wynik.Liczba descending
+            select $"miasto: {wynik.Miasto}, liczba: {wynik.Liczba}";
+        return wyzwanie04;
+                
+            
+            
+        
         throw Niezaimplementowano(nameof(Wyzwanie04_MiastaILiczbaAktywnychZapisow));
     }
 
