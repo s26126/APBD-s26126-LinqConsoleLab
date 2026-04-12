@@ -290,6 +290,14 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie14_SredniaOcenaNaPrzedmiot()
     {
+        var sredniaOcenaNaPrzedmiot = from z in DaneUczelni.Zapisy
+            join p in DaneUczelni.Przedmioty on z.PrzedmiotId equals p.Id
+                where z.OcenaKoncowa is not null
+                group z by p.Nazwa
+                into grupa
+                select $"nazwa przedmiotu: {grupa.Key}, srednia ocen: {grupa.Average(zapis => zapis.OcenaKoncowa)}";
+        return sredniaOcenaNaPrzedmiot;
+        
         throw Niezaimplementowano(nameof(Zadanie14_SredniaOcenaNaPrzedmiot));
     }
 
@@ -306,6 +314,13 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie15_ProwadzacyILiczbaPrzedmiotow()
     {
+        var liczbaPrzedmiotowProwadzacego = from pr in DaneUczelni.Prowadzacy
+            join p in DaneUczelni.Przedmioty on pr.Id equals p.ProwadzacyId
+                into przedmioty
+            select $"imie: {pr.Imie}, nazwisko : {pr.Nazwisko}, liczba: {przedmioty.Count()}";
+        return liczbaPrzedmiotowProwadzacego;
+        
+        
         throw Niezaimplementowano(nameof(Zadanie15_ProwadzacyILiczbaPrzedmiotow));
     }
 
@@ -323,6 +338,16 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie16_NajwyzszaOcenaKazdegoStudenta()
     {
+        var najwyzszaOcenaStudenta = from s in DaneUczelni.Studenci
+            join z in DaneUczelni.Zapisy on s.Id equals z.StudentId
+            where z.OcenaKoncowa is not null
+            group z by new { s.Imie, s.Nazwisko }
+            into grupa
+            select
+                $"imie: {grupa.Key.Imie}, nazwisko {grupa.Key.Nazwisko}, maksymalna ocena: {grupa.Max(z => z.OcenaKoncowa)}";
+
+        return najwyzszaOcenaStudenta;
+        
         throw Niezaimplementowano(nameof(Zadanie16_NajwyzszaOcenaKazdegoStudenta));
     }
 
